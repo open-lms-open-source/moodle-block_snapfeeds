@@ -60,7 +60,7 @@ class block_snapfeeds extends block_base {
      * @throws coding_exception
      */
     public function get_content() {
-        global $CFG, $PAGE, $COURSE;
+        global $PAGE, $COURSE;
         if ($this->content !== null) {
             return $this->content;
         }
@@ -79,11 +79,8 @@ class block_snapfeeds extends block_base {
         }
 
         // Custom elements JS library load.
-        $paths['theme_snap/snapce'] = [
-            $CFG->wwwroot . '/pluginfile.php/' . $PAGE->context->id . '/theme_snap/vendorjs/snap-custom-elements/snap-ce',
-        ];
         $PAGE->requires->js_call_amd('theme_snap/wcloader', 'init', [
-            'componentPaths' => json_encode($paths),
+            'componentPaths' => json_encode(ce_render_helper::component_paths()),
         ]);
 
         // Should we get data for a specific course.
